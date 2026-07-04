@@ -216,7 +216,7 @@ option{background:#1a1a1a}
 
 <script>
 // ─── CONSTANTS ───────────────────────────────────────────
-const PHONE_ME = "01026024266";
+const PHONE_ME = "";
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
@@ -619,7 +619,7 @@ function renderSessions() {
   const done = allSess.filter(s=>s.status==='done').sort((a,b)=>b.date.localeCompare(a.date));
   let html = `<div class="sbox">
     <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-    <div><div class="sbt">تنبيه SMS تلقائي قبل 24 ساعة</div><div class="sbs">على ${store.profile?.phone||PHONE_ME}</div></div>
+    <div><div class="sbt">تنبيه SMS تلقائي قبل 24 ساعة</div><div class="sbs">على ${store.profile?.phone||"—"}</div></div>
   </div>`;
   html += `<div class="sct">القادمة (${upcoming.length})</div>`;
   if (upcoming.length) upcoming.forEach(s=>{ html += sessCardHTML(s,s.caseName,true); });
@@ -795,7 +795,7 @@ function showAddSession(preselect) {
     <div class="fg"><label>وصف الجلسة</label><input id="sf-desc" placeholder="جلسة استماع، تقديم مستندات..."/></div>
     <div class="sbox" style="margin-bottom:4px">
       <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-      <div class="sbt">تنبيه SMS تلقائي قبل 24 ساعة على ${store.profile?.phone||PHONE_ME}</div>
+      <div class="sbt">تنبيه SMS تلقائي قبل 24 ساعة على ${store.profile?.phone||"—"}</div>
     </div>
     <div class="br"><button class="bcan" onclick="closeModal()">إلغاء</button><button class="bsave" onclick="addSession()">💾 حفظ</button></div>`);
 }
@@ -966,7 +966,7 @@ function showNotifPanel() {
     }
   }
   html += `<div style="margin-top:16px;padding:12px;background:var(--gold-bg);border:1px solid var(--gold-br);border-radius:var(--r);font-size:12px;color:var(--gold-d)">
-    📲 تنبيهات SMS على: <strong style="color:var(--gold)">${store.profile?.phone||PHONE_ME}</strong>
+    📲 تنبيهات SMS على: <strong style="color:var(--gold)">${store.profile?.phone||"—"}</strong>
   </div>`;
   html += `<div class="br"><button class="bcan" onclick="closeModal()">إغلاق</button></div>`;
   mset(html);
